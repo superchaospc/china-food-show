@@ -13,7 +13,7 @@ A Codex skill for turning a street-food video into an English edition. The burne
 Use Python 3.10 or later and install FFmpeg with ffprobe, libass, and libx264. On macOS, the optional Chinese OCR helper uses Swift and Apple Vision. Clone the release into a **new** Codex skill directory:
 
 ```sh
-git clone --branch v1.3.1 https://github.com/superchaospc/china-food-show.git ~/.codex/skills/china-food-show
+git clone --branch v1.3.2 https://github.com/superchaospc/china-food-show.git ~/.codex/skills/china-food-show
 cd ~/.codex/skills/china-food-show
 python3 -m venv .venv
 . .venv/bin/activate
@@ -31,7 +31,7 @@ The smoke test creates a two-second synthetic clip, burns two captions, mixes an
 | 9:16 MP4 | The same 4:3 picture centered edge to edge, with pure black above and below. A 1440×2560 canvas adds exactly 740 rows on each end. |
 | `Poster-3x4.jpg` | 1080×1440, based on the approved portrait. |
 | `Poster-9x16.jpg` | 1080×1920, with the same portrait and headline. |
-| `Title and Description.txt` | Standalone English episode title, then a blank line and the description. Omit the series name from the title by default. |
+| `Title and Description.txt` | Standalone English episode title, then a blank line and the description. Omit the series name from the title by default. Use exactly `#china #chinalife #chinesefood #costofliving` on the final line. |
 
 For a source over 3:00, cut the story to 2:59 first. Shorter sources and sources exactly 3:00 retain their runtime. Cut the isolated voices, ambience and captions to the locked picture, then lay a continuous score over the finished edit. Both MP4s share the same frame timing, captions, upper-right badge and final AAC audio. Preserve the existing subtitle treatment, with English directly above Chinese.
 
@@ -69,7 +69,7 @@ Keep working files, the SRT and earlier cuts in the episode workspace. Supply yo
 | 9:16 视频 | 完整保留同一幅 4:3 画面。1440×2560 的竖屏上下各加 740 像素纯黑，两侧贴边。 |
 | `Poster-3x4.jpg` | 1080×1440，以已确认的人像为底。 |
 | `Poster-9x16.jpg` | 1080×1920，沿用同一张人像和本集标题。 |
-| `Title and Description.txt` | 首行写当集英文发布标题，默认省略系列名 The China Food Show。空一行后写简介。 |
+| `Title and Description.txt` | 首行写当集英文发布标题，默认省略系列名 The China Food Show。空一行后写简介。全文仅用四个标签，末行固定为 `#china #chinalife #chinesefood #costofliving`。 |
 
 原片超过 3 分钟时先剪至 2:59，等于或短于 3 分钟时保留原时长。先锁定剪点，按同一时间轴剪独立人声、现场声和字幕，再连续铺 ElevenLabs 或其他已获授权的配乐。两版视频共用同一条最终 AAC。沿用原字幕样式，英文在中文上方；黑金角标贴在 4:3 内容区右上角。
 
