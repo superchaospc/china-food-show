@@ -33,6 +33,18 @@ def lettering(text, face, color):
     return glyph.crop(glyph.getbbox())
 
 
+def format_location(value):
+    parts = [part.strip().upper() for part in value.replace("，", ",").split(",")]
+    municipalities = {"BEIJING", "SHANGHAI", "TIANJIN", "CHONGQING", "HONG KONG", "MACAU", "MACAO"}
+    if len(parts) == 2 and parts[0] in municipalities and parts[1] == "CHINA":
+        return ", ".join(parts)
+    if len(parts) != 3 or not all(parts):
+        raise argparse.ArgumentTypeError("Use CITY, REGION, COUNTRY (e.g. CHENGDU, SICHUAN, CHINA)")
+    if parts[0] in municipalities and parts[-1] == "CHINA":
+        raise argparse.ArgumentTypeError(f"Use {parts[0]}, CHINA for this location")
+    return ", ".join(parts)
+
+
 def draw_poster(face, height, location, dish, lead, unit, original, offer=""):
     short = height == 1440
     photo = face.crop((0, 0, 1254, 1254) if short else (154, 0, 1110, 1254))
@@ -41,9 +53,10 @@ def draw_poster(face, height, location, dish, lead, unit, original, offer=""):
     poster.paste(photo.resize((1080, photo_height), Image.Resampling.LANCZOS))
     draw = ImageDraw.Draw(poster)
     panel, pad = height - photo_height, 54
-    kicker = lettering(location.strip().upper(), font("DIN Alternate Bold.ttf", 30 if short else 35), GOLD)
+    kicker = lettering(format_location(location), font("DIN Alternate Bold.ttf", 30 if short else 35), GOLD)
     if kicker.width > 1080 - 2 * pad:
-        raise ValueError("Shorten the location to fit the poster")
+        width = 1080 - 2 * pad
+        kicker = kicker.resize((width, max(1, round(kicker.height * width / kicker.width))), Image.Resampling.LANCZOS)
     y = photo_height + round(panel * .10)
     poster.paste(kicker, (pad, y), kicker)
     if pad + kicker.width + 22 < 1080 - pad:
@@ -96,7 +109,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", type=Path, default=ASSETS / "wayne-price-tag-profile.png",
                         help="Approved square portrait artwork")
-    parser.add_argument("--location", required=True)
+    parser.add_argument("--location", required=True, type=format_location, help="City, province-level region and country")
     parser.add_argument("--dish", default="", help="Optional short dish caption in the footer")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--usd", help="verified, unrounded US dollar amount")

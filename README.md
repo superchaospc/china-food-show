@@ -13,7 +13,7 @@ A Codex skill for turning a street-food video into an English edition. The burne
 Use Python 3.10 or later and install FFmpeg with ffprobe, libass, and libx264. On macOS, the optional Chinese OCR helper uses Swift and Apple Vision. Clone the release into a **new** Codex skill directory:
 
 ```sh
-git clone --branch v1.3.2 https://github.com/superchaospc/china-food-show.git ~/.codex/skills/china-food-show
+git clone --branch v1.3.3 https://github.com/superchaospc/china-food-show.git ~/.codex/skills/china-food-show
 cd ~/.codex/skills/china-food-show
 python3 -m venv .venv
 . .venv/bin/activate
@@ -35,11 +35,11 @@ The smoke test creates a two-second synthetic clip, burns two captions, mixes an
 
 For a source over 3:00, cut the story to 2:59 first. Shorter sources and sources exactly 3:00 retain their runtime. Cut the isolated voices, ambience and captions to the locked picture, then lay a continuous score over the finished edit. Both MP4s share the same frame timing, captions, upper-right badge and final AAC audio. Preserve the existing subtitle treatment, with English directly above Chinese.
 
-Both posters use the approved square portrait. Set the location in uppercase, for example **CHONGQING**. The first headline line pairs the price with what it buys or who pays it. For the Chongqing buffet, **$1.5 PER PERSON** and **ALL YOU CAN EAT** share the headline across two lines. The small original-currency and dish labels are omitted by default. Use a verified portion or offer for each episode.
+Both posters use the approved square portrait. Use the same full uppercase English location on both posters and wherever the location appears in the publishing title or description. Separate the city, province-level region and country with a comma and one space, as in **CHENGDU, SICHUAN, CHINA**. List a directly administered municipality once, as in **CHONGQING, CHINA**. The first headline line pairs the price with what it buys or who pays it. For the Chongqing buffet, **$1.5 PER PERSON** and **ALL YOU CAN EAT** share the headline across two lines. The small original-currency and dish labels are omitted by default. Use a verified portion or offer for each episode.
 
 ```sh
 python scripts/profile_posters.py --profile portrait.png \
-  --location 'Chongqing' --usd 1.5028 --usd-decimals 1 \
+  --location 'CHONGQING, CHINA' --usd 1.5028 --usd-decimals 1 \
   --unit 'PER PERSON' --offer 'ALL YOU CAN EAT' --output-dir posters
 ```
 
@@ -73,7 +73,7 @@ Keep working files, the SRT and earlier cuts in the episode workspace. Supply yo
 
 原片超过 3 分钟时先剪至 2:59，等于或短于 3 分钟时保留原时长。先锁定剪点，按同一时间轴剪独立人声、现场声和字幕，再连续铺 ElevenLabs 或其他已获授权的配乐。两版视频共用同一条最终 AAC。沿用原字幕样式，英文在中文上方；黑金角标贴在 4:3 内容区右上角。
 
-海报在定稿人像上加字，地点用大写，例如 **CHONGQING**。主标题写清价格和对应的份量或计价对象。重庆自助餐上行写 **$1.5 PER PERSON**，下行写 **ALL YOU CAN EAT**。默认省去原币小字和重复菜名。
+海报在定稿人像上加字，两张海报和英文发布标题、简介中出现的地名统一使用全大写英文，按城市、省级行政区、国家排列，各级用一个英文逗号和一个空格分隔，例如 **CHENGDU, SICHUAN, CHINA**。直辖市仅列一次，如 **CHONGQING, CHINA**。交付前逐一核对两张海报上的文字及发布文案。主标题写清价格和对应的份量或计价对象。重庆自助餐上行写 **$1.5 PER PERSON**，下行写 **ALL YOU CAN EAT**。默认省去原币小字和重复菜名。
 
 美元按当集要求显示。成都一片猪肉仍可用默认整数 **$5 FOR ONE SLICE OF PORK**；重庆这集用 `--usd-decimals 1` 保留一位小数。画面字幕继续保留精确到美分的美元括注。
 

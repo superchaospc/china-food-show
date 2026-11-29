@@ -2,7 +2,7 @@
 name: china-food-show
 description: Produce an English edition of a Chinese street-food, restaurant or market video from a link or local file, with speaker-aware dubbing, English dialogue captions matched to the final dub, optional music and a channel badge, delivered as matching 4:3 and black-padded 9:16 videos plus two portrait posters.
 metadata:
-  version: "1.3.2"
+  version: "1.3.3"
 ---
 
 # The China Food Show
@@ -27,8 +27,8 @@ Deliver five files per episode.
 | `Poster-9x16.jpg` | 1080×1920, using the same portrait and episode copy. |
 | `Title and Description.txt` | UTF-8 publishing copy. |
 
-On the first line, write a standalone English episode title. Omit the series name **The China Food Show** from the title by default. For example, use **What's in a $12.67 Plate of Fried Rice in Chengdu, Sichuan, China?**. Leave one blank line, write the episode description, and use exactly these four hashtags on the final line, in this order, including when reusing approved copy: `#china #chinalife #chinesefood #costofliving`.
+On the first line, write a standalone English episode title. Omit the series name **The China Food Show** from the title by default. For example, use **What's in a $12.67 Plate of Fried Rice in CHENGDU, SICHUAN, CHINA?**. Leave one blank line, write the episode description, and use exactly these four hashtags on the final line, in this order, including when reusing approved copy: `#china #chinalife #chinesefood #costofliving`.
 
-On both posters, put the uppercase location above the headline. State the price with its unit on a common baseline. For a buffet, put the verified offer on the next line, for example **$1.5 PER PERSON** above **ALL YOU CAN EAT**. Use the episode’s approved decimal precision, with whole dollars as the default. Leave original-currency and redundant dish footers off by default. See [Poster layout and rendering](references/covers.md).
+Use the same full uppercase English location on both posters and wherever the location appears in the publishing title or description. Separate the city, province-level region and country with a comma and one space, as in **CHENGDU, SICHUAN, CHINA**. List a directly administered municipality once, as in **CHONGQING, CHINA**. Place it above the poster headline. Verify both exported posters and the publishing copy before delivery. State the price with its unit on a common baseline. For a buffet, put the verified offer on the next line, for example **$1.5 PER PERSON** above **ALL YOU CAN EAT**. Use the episode’s approved decimal precision, with whole dollars as the default. Leave original-currency and redundant dish footers off by default. See [Poster layout and rendering](references/covers.md).
 
 Keep the source, SRT, edit list, audio stems, previews and superseded exports in the workspace. Decode both final MP4s and compare frame timing, captions and AAC packets. Open both JPEGs at phone size. Return the verified delivery folder.
