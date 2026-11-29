@@ -6,6 +6,18 @@ Listen to the exchange before assigning voices. Use the recording, visible mouth
 
 Use your own authorized voice or a licensed stock voice for the host. Assign distinct voices to other recurring speakers. Keep unrelated crowd chatter as ambience where appropriate. Use the original picture and sound to identify turns. Once the dub is mixed, use its final words for the English dialogue captions and SRT. Keep the display intervals locked to the corresponding Chinese captions when adjusting speech placement. Overlapping speech can overlap in the English version.
 
+### Serving staff
+
+Use the following ElevenLabs voices for servers and for vendors taking orders or serving food.
+
+| Speaker | Voice name |
+| --- | --- |
+| Woman of any age | `Xiaolin` |
+| Older man | `liangzi` |
+| Young man | `Fengge` |
+
+Resolve the names in your own ElevenLabs account. Use the selected ID for all of that speaker’s turns. For cases outside this table or unclear from the source, use the usual episode casting.
+
 ## Generate and place turns
 
 Resolve permitted voice and model IDs in your ElevenLabs account, then create a local JSON plan. Replace all example IDs. Times are seconds from the first displayed frame.
