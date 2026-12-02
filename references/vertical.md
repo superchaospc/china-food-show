@@ -1,6 +1,6 @@
 # Two video formats from one edit
 
-For sources longer than 180 seconds, lock a 179-second edit. Otherwise keep the original runtime unless the user sets another target. Remove repetitions or waits while preserving whole thoughts, the quoted price, the defining action and the outcome. Record the edit points in source frames. Apply them to the picture, isolated voices, clean ambience and caption cues. Score the finished timeline, check every cut, and encode its final AAC once.
+For sources longer than 180 seconds, lock an exact 178-second edit. Otherwise keep the original runtime unless the user sets another target. Remove repetitions or waits while preserving whole thoughts, the quoted price, the defining action and the outcome. Verify 5340 frames for a 30 fps delivery and match the audio duration in both aspect ratios. Record the edit points in source frames. Apply them to the picture, isolated voices, clean ambience and caption cues. Score the finished timeline, check every cut, and encode its final AAC once.
 
 Use a fixed center crop. For a 1920×1080 square-pixel source, `crop=1440:1080:240:0` removes 240 pixels on the left and right. Check the action and both caption lines. If a narrow source makes the requested crop incompatible with a key shot or subtitle, identify the affected shot before changing its framing.
 

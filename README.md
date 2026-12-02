@@ -13,7 +13,7 @@ A Codex skill for turning a street-food video into an English edition. The burne
 Use Python 3.10 or later and install FFmpeg with ffprobe, libass, and libx264. On macOS, the optional Chinese OCR helper uses Swift and Apple Vision. Clone the release into a **new** Codex skill directory:
 
 ```sh
-git clone --branch v1.3.4 https://github.com/superchaospc/china-food-show.git ~/.codex/skills/china-food-show
+git clone --branch v1.3.5 https://github.com/superchaospc/china-food-show.git ~/.codex/skills/china-food-show
 cd ~/.codex/skills/china-food-show
 python3 -m venv .venv
 . .venv/bin/activate
@@ -33,7 +33,7 @@ The smoke test creates a two-second synthetic clip, burns two captions, mixes an
 | `Poster-9x16.jpg` | 1080×1920, with the same portrait and headline. |
 | `Title and Description.txt` | Standalone English episode title, then a blank line and the description. Omit the series name from the title by default. Use exactly `#china #chinalife #chinesefood #costofliving` on the final line. |
 
-For a source over 3:00, cut the story to 2:59 first. Shorter sources and sources exactly 3:00 retain their runtime. Cut the isolated voices, ambience and captions to the locked picture, then lay a continuous score over the finished edit. Both MP4s share the same frame timing, captions, upper-right badge and final AAC audio. Preserve the existing subtitle treatment, with English directly above Chinese.
+For a source over 3:00, cut the story to 2:58 first. Shorter sources and sources exactly 3:00 retain their runtime. Cut the isolated voices, ambience and captions to the locked picture, then lay a continuous score over the finished edit. Both MP4s share the same frame timing, captions, upper-right badge and final AAC audio. Preserve the existing subtitle treatment, with English directly above Chinese.
 
 Both posters use the approved square portrait. Use the same full uppercase English location on both posters and wherever the location appears in the publishing title or description. Separate the city, province-level region and country with a comma and one space, as in **CHENGDU, SICHUAN, CHINA**. List a directly administered municipality once, as in **CHONGQING, CHINA**. The first headline line pairs the price with what it buys or who pays it. For the Chongqing buffet, **$1.5 PER PERSON** and **ALL YOU CAN EAT** share the headline across two lines. The small original-currency and dish labels are omitted by default. Use a verified portion or offer for each episode.
 
@@ -71,7 +71,7 @@ Keep working files, the SRT and earlier cuts in the episode workspace. Supply yo
 | `Poster-9x16.jpg` | 1080×1920，沿用同一张人像和本集标题。 |
 | `Title and Description.txt` | 首行写当集英文发布标题，默认省略系列名 The China Food Show。空一行后写简介。全文仅用四个标签，末行固定为 `#china #chinalife #chinesefood #costofliving`。 |
 
-原片超过 3 分钟时先剪至 2:59，等于或短于 3 分钟时保留原时长。先锁定剪点，按同一时间轴剪独立人声、现场声和字幕，再连续铺 ElevenLabs 或其他已获授权的配乐。两版视频共用同一条最终 AAC。沿用原字幕样式，英文在中文上方；黑金角标贴在 4:3 内容区右上角。
+原片超过 3 分钟时先剪至 2:58，等于或短于 3 分钟时保留原时长。先锁定剪点，按同一时间轴剪独立人声、现场声和字幕，再连续铺 ElevenLabs 或其他已获授权的配乐。两版视频共用同一条最终 AAC。沿用原字幕样式，英文在中文上方；黑金角标贴在 4:3 内容区右上角。
 
 海报在定稿人像上加字，两张海报和英文发布标题、简介中出现的地名统一使用全大写英文，按城市、省级行政区、国家排列，各级用一个英文逗号和一个空格分隔，例如 **CHENGDU, SICHUAN, CHINA**。直辖市仅列一次，如 **CHONGQING, CHINA**。交付前逐一核对两张海报上的文字及发布文案。主标题写清价格和对应的份量或计价对象。重庆自助餐上行写 **$1.5 PER PERSON**，下行写 **ALL YOU CAN EAT**。默认省去原币小字和重复菜名。
 
